@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tilina</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    transition:1s;
+    background:linear-gradient(135deg,#f5f5f5,#ffffff);
+}
+
+header{
+    text-align:center;
+    padding:40px;
+}
+
+h1{
+    font-size:4rem;
+    animation:flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar{
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+.subtitulo{
+    font-size:1.2rem;
+    margin-top:10px;
+    opacity:.8;
+}
+
+.contenedor{
+    display:flex;
+    justify-content:center;
+    gap:50px;
+    flex-wrap:wrap;
+    padding:40px;
+}
+
+.tarjeta{
+    width:320px;
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:.4s;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.tarjeta:hover{
+    transform:translateY(-15px) scale(1.03);
+}
+
+.tarjeta img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+}
+
+.tarjeta h2{
+    text-align:center;
+    padding:20px;
+}
+
+#info{
+    max-width:900px;
+    margin:50px auto;
+    padding:40px;
+    border-radius:30px;
+    text-align:center;
+    backdrop-filter:blur(10px);
+    transform:scale(.9);
+    opacity:0;
+    transition:1s;
+}
+
+.mostrar{
+    opacity:1 !important;
+    transform:scale(1) !important;
+}
+
+#tituloPersonaje{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+#descripcion{
+    font-size:1.2rem;
+    line-height:1.8;
+}
+
+.burbuja{
+    position:fixed;
+    border-radius:50%;
+    pointer-events:none;
+    opacity:.3;
+    animation:subir 10s linear infinite;
+}
+
+@keyframes subir{
+
+    from{
+        transform:translateY(100vh);
+    }
+
+    to{
+        transform:translateY(-120vh);
+    }
+
+}
+
+.rosa{
+    background:
+    linear-gradient(
+    135deg,
+    #ffd6e8,
+    #ffeaf4,
+    #fff4fa
+    );
+
+    color:#c2185b;
+}
+
+.morado{
+    background:
+    linear-gradient(
+    135deg,
+    #a855f7,
+    #c084fc,
+    #e9d5ff
+    );
+
+    color:#3b0764;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    font-size:.9rem;
+    opacity:.7;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+<h1>✨ Tilina ✨</h1>
+
+<p class="subtitulo">
+Selecciona tu personaje favorito
+</p>
+
+</header>
+
+<div class="contenedor">
+
+<div class="tarjeta"
+onclick="mostrarMyMelody()">
+
+<img src="kuromi.jpg">
+
+<h2>🌸 My Melody</h2>
+
+</div>
+
+<div class="tarjeta"
+onclick="mostrarKuromi()">
+
+<img src="melody.jpg">
+
+<h2>💜 Kuromi</h2>
+
+</div>
+
+</div>
+
+<div id="info">
+
+<h2 id="tituloPersonaje">
+Selecciona un personaje
+</h2>
+
+<p id="descripcion">
+Haz clic sobre una imagen para conocer más información.
+</p>
+
+</div>
+
+<footer>
+Tilina © Página interactiva
+</footer>
+
+<script>
+
+crearBurbujas();
+
+function mostrarMyMelody(){
+
+document.body.className="rosa";
+
+document.getElementById("info")
+.classList.add("mostrar");
+
+document.getElementById("tituloPersonaje")
+.innerHTML="🌸 My Melody";
+
+document.getElementById("descripcion")
+.innerHTML=`
+My Melody es uno de los personajes más dulces y queridos de Sanrio.
+Es una conejita amable, cariñosa y siempre está dispuesta a ayudar a sus amigos.
+Le encanta hornear galletas con su mamá y pasar tiempo con las personas que aprecia.
+Su característica capucha rosa la hace inconfundible y representa su personalidad tierna y amigable.
+`;
+
+}
+
+function mostrarKuromi(){
+
+document.body.className="morado";
+
+document.getElementById("info")
+.classList.add("mostrar");
+
+document.getElementById("tituloPersonaje")
+.innerHTML="💜 Kuromi";
+
+document.getElementById("descripcion")
+.innerHTML=`
+Kuromi es una traviesa pero encantadora rival de My Melody.
+Aunque tiene una apariencia rebelde con su gorro negro y calavera rosa,
+en realidad posee un lado sensible y divertido.
+Le gusta escribir en su diario, disfrutar aventuras y demostrar que ser diferente también puede ser especial.
+`;
+
+}
+
+function crearBurbujas(){
+
+for(let i=0;i<25;i++){
+
+let b=document.createElement("div");
+
+b.classList.add("burbuja");
+
+let tamaño=
+Math.random()*80+20;
+
+b.style.width=tamaño+"px";
+b.style.height=tamaño+"px";
+
+b.style.left=
+Math.random()*100+"vw";
+
+b.style.animationDuration=
+(Math.random()*10+8)+"s";
+
+b.style.background=
+"rgba(255,255,255,.4)";
+
+document.body.appendChild(b);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
